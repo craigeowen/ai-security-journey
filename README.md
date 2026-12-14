@@ -34,6 +34,7 @@ This repo holds the code, write-ups and lessons learned along the way, including
 
 - Set up the dev environment: Python, VS Code, Git
 - Started Google's Python Class and Kirk Byers' Python course
+    - Completed Kirk Byers week 1 
 
 ## A note on content
 
