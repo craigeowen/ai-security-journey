@@ -33,9 +33,15 @@ This repo holds the code, write-ups and lessons learned along the way, including
 ### December 2026
 
 - Set up the dev environment: Python, VS Code, Git
-- Started Google's Python Class and Kirk Byers' Python course
-    - Completed Kirk Byers week 1
-    - Announced the journey on LinkedIn
+- Started Google's Python Class and Kirk Byers' Python course (week 1 complete)
+- Announced the journey on LinkedIn
+- **Interface status parser** ([code](exercises/week01-interface-parser/)): parses Cisco
+  `show ip interface brief` output (sample data) and flags interfaces needing attention,
+  with the reason
+    - Tested against a clean sample, an all-down file, and stray blank and prompt lines
+    - Found a data-quality bug with `repr()`: a stray `"""` made an up/up interface
+      read as down. An exact match exposed it; a substring check would have hidden it
+    - Known limitation: assumes the header is the first line
 
 ## A note on content
 
