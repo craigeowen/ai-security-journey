@@ -1,6 +1,7 @@
 import requests
 import os
 import sys
+import json
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -22,4 +23,24 @@ response = requests.get(
 response.raise_for_status()
 data = response.json()
 
-print(data)
+data_results = data['results'][0]
+
+for key in data['results']:
+    srcintf_list = key['srcintf']
+    srcintf_dict = srcintf_list[0]
+    dstintf_list = key['dstintf']
+    dstintf_dict = dstintf_list[0]
+    outer_service_list = key['service']
+    inner_service_list = []
+    service_list = ''
+    for k in outer_service_list:
+        inner_service_list.append(k['name'])
+        for i in inner_service_list:
+            service_list = ' '.join(inner_service_list)
+
+    print(f"""{key['policyid']} | {key['name']} | {key['action']} | {srcintf_dict['name']} -> {dstintf_dict['name']} | {service_list} | log: {key['logtraffic']}""")
+
+
+
+
+
